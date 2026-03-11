@@ -4,31 +4,36 @@ public class WEEK56PROBS {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        String[] names  = {"Amar", "Akbar", "Anthony"};
-        int[]    ages   = new int[3];
-        double[] heights = new double[3];
+        int number   = input.nextInt();
+        int maxDigit = 10;
 
-        for (int i = 0; i < 3; i++) {
-            ages[i]    = input.nextInt();
-            heights[i] = input.nextDouble();
+        int[] digits = new int[maxDigit];
+        int index    = 0;
+
+        int temp = Math.abs(number);
+        while (temp != 0) {
+            if (index == maxDigit) {
+                break;
+            }
+            digits[index] = temp % 10;
+            temp          = temp / 10;
+            index++;
         }
 
-        int youngestIndex = 0;
-        for (int i = 1; i < 3; i++) {
-            if (ages[i] < ages[youngestIndex]) {
-                youngestIndex = i;
+        int largest       = 0;
+        int secondLargest = 0;
+
+        for (int i = 0; i < index; i++) {
+            if (digits[i] > largest) {
+                secondLargest = largest;
+                largest       = digits[i];
+            } else if (digits[i] > secondLargest && digits[i] != largest) {
+                secondLargest = digits[i];
             }
         }
 
-        int tallestIndex = 0;
-        for (int i = 1; i < 3; i++) {
-            if (heights[i] > heights[tallestIndex]) {
-                tallestIndex = i;
-            }
-        }
-
-        System.out.println("The youngest friend is " + names[youngestIndex] + " with age " + ages[youngestIndex]);
-        System.out.println("The tallest friend is "  + names[tallestIndex]  + " with height " + heights[tallestIndex]);
+        System.out.println("The largest digit is "        + largest);
+        System.out.println("The second largest digit is " + secondLargest);
 
         input.close();
     }
