@@ -4,17 +4,33 @@ public class WEEK56PROBS {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        int number = input.nextInt();
+        double[] numbers = new double[10];
+        double total     = 0.0;
+        int index        = 0;
 
-        int[] multiplicationTable = new int[10];
+        while (true) {
+            double userEntry = input.nextDouble();
 
-        for (int i = 1; i <= 10; i++) {
-            multiplicationTable[i - 1] = number * i;
+            if (userEntry <= 0) {
+                break;
+            }
+
+            if (index == 10) {
+                break;
+            }
+
+            numbers[index] = userEntry;
+            index++;
         }
 
-        for (int i = 1; i <= 10; i++) {
-            System.out.println(number + " * " + i + " = " + multiplicationTable[i - 1]);
+        System.out.print("Numbers entered: ");
+        for (int i = 0; i < index; i++) {
+            total += numbers[i];
+            System.out.print(numbers[i] + " ");
         }
+
+        System.out.println();
+        System.out.println("The sum of all numbers is " + total);
 
         input.close();
     }
