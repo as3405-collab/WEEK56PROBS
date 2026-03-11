@@ -4,23 +4,34 @@ public class WEEK56PROBS {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        // Define an array of 10 integer elements for student ages
-        int[] ages = new int[10];
-
-        // Take user input for each student's age
-        for (int i = 0; i < ages.length; i++) {
-            ages[i] = input.nextInt();
+        int[] numbers = new int[5];
+        for (int i = 0; i < numbers.length; i++) {
+            numbers[i] = input.nextInt();
         }
 
-        // Loop through the array and check voting eligibility
-        for (int i = 0; i < ages.length; i++) {
-            if (ages[i] < 0) {
-                System.out.println("Invalid age: " + ages[i]);
-            } else if (ages[i] >= 18) {
-                System.out.println("The student with the age " + ages[i] + " can vote");
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] > 0) {
+                if (numbers[i] % 2 == 0) {
+                    System.out.println(numbers[i] + " is Positive and Even");
+                } else {
+                    System.out.println(numbers[i] + " is Positive and Odd");
+                }
+            } else if (numbers[i] < 0) {
+                System.out.println(numbers[i] + " is Negative");
             } else {
-                System.out.println("The student with the age " + ages[i] + " cannot vote");
+                System.out.println(numbers[i] + " is Zero");
             }
+        }
+
+        int first = numbers[0];
+        int last  = numbers[numbers.length - 1];
+
+        if (first == last) {
+            System.out.println("The first and last elements are equal: " + first + " = " + last);
+        } else if (first > last) {
+            System.out.println("The first element " + first + " is greater than the last element " + last);
+        } else {
+            System.out.println("The first element " + first + " is less than the last element " + last);
         }
 
         input.close();
